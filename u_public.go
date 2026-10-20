@@ -38,6 +38,9 @@ type PubClientHandshakeState struct {
 
 // TLS 1.3 only
 type TLS13OnlyState struct {
+	// KeyShareKeys holds the private keys behind the ClientHello's key shares.
+	// They are needed until the shared secret is derived and are dropped once
+	// the handshake completes, so they are nil afterwards.
 	KeyShareKeys  *KeySharePrivateKeys
 	Suite         *PubCipherSuiteTLS13
 	EarlySecret   []byte
