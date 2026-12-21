@@ -23,6 +23,28 @@ Branch `oviron` = MetaCubeX branch `v1.9.0-mod-meta` plus:
   and this package decompresses zstd-compressed certificates, which Firefox 158
   offers. v1.20.4 needs Go 1.25, so the `go` line goes from 1.20 to 1.25.
 
+- Bug fixes from open upstream pull requests, picked with their authors:
+  - refraction-networking/utls#445: the TLS 1.3 `Certificate` message is
+    hashed into the transcript as received, so a server that sends it
+    uncompressed in an unusual encoding no longer fails with
+    `invalid signature by the server certificate`;
+  - refraction-networking/utls#429: when the server rejects ECH, the outer
+    certificate is verified against the ECH `public_name`, and the rejection
+    callback gets the presented chain;
+  - refraction-networking/utls#431: the key share private keys (about 8 KiB
+    with ML-KEM) are dropped from `HandshakeState` once the handshake is done;
+  - MetaCubeX/utls#6: a REALITY fallback passes the close of the target on to
+    the client;
+  - refraction-networking/utls#415: randomized hellos keep `X25519MLKEM768` in
+    `supported_groups` and `key_share` consistent;
+  - refraction-networking/utls#418: no panic on a cached TLS 1.2 session with
+    a spec that has no session ticket extension;
+  - refraction-networking/utls#417: no TLS 1.2 resumption when the
+    extended_master_secret of the session and of the server disagree;
+  - refraction-networking/utls#457: TLS 1.3 ALPS settings follow the
+    negotiated ALPN protocol;
+  - MetaCubeX/utls#16: Safari 26.3 hellos reserve an ECH slot when ECH is on.
+
 `HelloChrome_Auto` (Chrome 133) and `HelloFirefox_120` are unchanged from the base.
 
 Branch `oviron-refraction` carries the same changes on
