@@ -2936,8 +2936,8 @@ func echRejectionConfigs(t *testing.T) (clientConfig, serverConfig *Config, cert
 		SerialNumber: big.NewInt(1),
 		Subject:      pkix.Name{CommonName: "test"},
 		DNSNames:     []string{"example.golang"},
-		NotBefore:    testConfigServer.Time().Add(-time.Hour),
-		NotAfter:     testConfigServer.Time().Add(time.Hour),
+		NotBefore:    testConfig.Time().Add(-time.Hour),
+		NotAfter:     testConfig.Time().Add(time.Hour),
 	}
 	certDER, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, k.Public(), k)
 	if err != nil {
@@ -2948,7 +2948,9 @@ func echRejectionConfigs(t *testing.T) (clientConfig, serverConfig *Config, cert
 		t.Fatal(err)
 	}
 
-	clientConfig, serverConfig = testConfigClient.Clone(), testConfigServer.Clone()
+	clientConfig, serverConfig = testConfig.Clone(), testConfig.Clone()
+	clientConfig.Rand, serverConfig.Rand = nil, nil
+	clientConfig.InsecureSkipVerify = false
 	serverConfig.Certificates = []Certificate{{Certificate: [][]byte{certDER}, PrivateKey: k}}
 	serverConfig.MinVersion = VersionTLS13
 	clientConfig.RootCAs = x509.NewCertPool()

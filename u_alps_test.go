@@ -227,7 +227,7 @@ func TestUTLSALPSClientEncryptedExtensions(t *testing.T) {
 			c, s := localPipe(t)
 			defer c.Close()
 
-			serverConfig := testConfigServer.Clone()
+			serverConfig := testConfig.Clone()
 			serverConfig.MinVersion = VersionTLS13
 			serverConfig.MaxVersion = VersionTLS13
 			serverConfig.NextProtos = []string{"h2"}
@@ -303,7 +303,7 @@ func TestUTLSALPSClientEncryptedExtensions(t *testing.T) {
 				serverSecret := hs.handshakeSecret.ServerHandshakeTrafficSecret(hs.transcript)
 				server.setWriteTrafficSecret(hs.suite, QUICEncryptionLevelHandshake, serverSecret)
 				clientSecret := hs.handshakeSecret.ClientHandshakeTrafficSecret(hs.transcript)
-				if err := server.setReadTrafficSecret(hs.suite, QUICEncryptionLevelHandshake, clientSecret, false); err != nil {
+				if err := server.setReadTrafficSecret(hs.suite, QUICEncryptionLevelHandshake, clientSecret); err != nil {
 					serverDone <- serverResult{err: fmt.Errorf("setReadTrafficSecret: %w", err)}
 					return
 				}

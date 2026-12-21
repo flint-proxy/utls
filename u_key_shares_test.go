@@ -59,7 +59,7 @@ func TestUTLSEveryClassicalKeyShareIsUsable(t *testing.T) {
 					PrivateKey:  testP256PrivateKey,
 				}}
 				serverConfig.CurvePreferences = []CurveID{group}
-				_, state, err := testUtlsHandshake(t, clientConfig, serverConfig, spec)
+				_, state, err := testUtlsHandshake(t, clientConfig, serverConfig, spec, HelloCustom)
 				if err != nil {
 					t.Fatalf("server selecting %v: %v", group, err)
 				}

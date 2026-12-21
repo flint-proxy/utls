@@ -12,8 +12,8 @@ import (
 func TestUTLSHandshakeDropsKeyShareKeys(t *testing.T) {
 	for _, id := range []ClientHelloID{HelloChrome_Auto, HelloGolang} {
 		t.Run(id.Str(), func(t *testing.T) {
-			clientConfig := testConfigClient.Clone()
-			serverConfig := testConfigServer.Clone()
+			clientConfig := testConfig.Clone()
+			serverConfig := testConfig.Clone()
 			c, s := localPipe(t)
 			t.Cleanup(func() {
 				_ = c.Close()
