@@ -1,7 +1,7 @@
-# oviron/utls
+# flint-proxy/utls
 
 Fork of [metacubex/utls](https://github.com/MetaCubeX/utls) for
-[oviron/mihomo](https://github.com/oviron/mihomo). The module path stays
+[flint-proxy/mihomo](https://github.com/flint-proxy/mihomo). The module path stays
 `github.com/metacubex/utls`, so consumers pull it in with a `replace` directive.
 
 Branch `oviron` = MetaCubeX branch `v1.9.0-mod-meta` plus:

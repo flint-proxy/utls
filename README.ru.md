@@ -1,16 +1,16 @@
 <div align="center">
 
-# oviron/utls
+<a href="https://github.com/flint-proxy"><img src="https://raw.githubusercontent.com/flint-proxy/.github/main/brand/banner-utls.jpg" alt="uTLS для Flint: ClientHello свежих Firefox и Chrome" width="100%"></a>
 
 **Временный набор патчей поверх [MetaCubeX/utls](https://github.com/MetaCubeX/utls) и [refraction-networking/utls](https://github.com/refraction-networking/utls): Firefox 158, Chrome 155, фикс классических P-256 key share и исправление CVE в zstd.**
 
 [English](README.md) · **Русский**
 
 <p>
-  <a href="https://github.com/oviron/utls/tags"><img src="https://img.shields.io/github/v/tag/oviron/utls?style=flat-square&color=FF6B00&logo=github&label=tag" alt="Последний тег"></a>
-  <a href="https://github.com/oviron/utls/actions/workflows/go.yml"><img src="https://img.shields.io/github/actions/workflow/status/oviron/utls/go.yml?branch=oviron&style=flat-square&logo=githubactions&logoColor=white&label=Go%20tests" alt="Тесты Go"></a>
+  <a href="https://github.com/flint-proxy/utls/tags"><img src="https://img.shields.io/github/v/tag/flint-proxy/utls?style=flat-square&color=FF6B00&logo=github&label=tag" alt="Последний тег"></a>
+  <a href="https://github.com/flint-proxy/utls/actions/workflows/go.yml"><img src="https://img.shields.io/github/actions/workflow/status/flint-proxy/utls/go.yml?branch=oviron&style=flat-square&logo=githubactions&logoColor=white&label=Go%20tests" alt="Тесты Go"></a>
   <a href="https://github.com/MetaCubeX/utls"><img src="https://img.shields.io/badge/upstream%20base-metacubex%2Futls%20v1.9.0--mod--meta-162B3D?style=flat-square" alt="База апстрима"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/oviron/utls?style=flat-square&color=2B6CB0" alt="Лицензия BSD-3-Clause"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/flint-proxy/utls?style=flat-square&color=2B6CB0" alt="Лицензия BSD-3-Clause"></a>
 </p>
 
 <p>
@@ -43,38 +43,22 @@
 
 | Ветка | База апстрима | Потребитель |
 | :--- | :--- | :--- |
-| **`oviron`** *(по умолчанию)* | `MetaCubeX/utls` (`v1.9.0-mod-meta`) | [oviron/mihomo](https://github.com/oviron/mihomo/blob/compat/README.ru.md) (`utls` / `compat` / `full`) |
+| **`oviron`** *(по умолчанию)* | `MetaCubeX/utls` (`v1.9.0-mod-meta`) | [flint-proxy/mihomo](https://github.com/flint-proxy/mihomo/blob/compat/README.ru.md) (`utls` / `compat` / `full`) |
 | **`oviron-refraction`** | `refraction-networking/utls` | Проекты на апстримном модуле `refraction-networking/utls` |
 
 Подключение через `replace` в `go.mod`:
 
 ```go
-replace github.com/metacubex/utls => github.com/oviron/utls v1.9.0-oviron.4
+replace github.com/metacubex/utls => github.com/flint-proxy/utls v1.9.0-oviron.4
 ```
 
 ## Политика возврата к апстриму
 
-Теги именуются как `v<base>-oviron.<n>` (например `v1.9.0-oviron.4`). При выходе нового тега в `MetaCubeX/utls` ветка `oviron` перебазируется на него, прогоняется `go test ./...`, а все уже принятые в апстриме коммиты удаляются. Когда все 4 правки попадут в апстрим, репозиторий будет заархивирован, а `replace` в `oviron/mihomo` — убран.
+Теги именуются как `v<base>-oviron.<n>` (например `v1.9.0-oviron.4`). При выходе нового тега в `MetaCubeX/utls` ветка `oviron` перебазируется на него, прогоняется `go test ./...`, а все уже принятые в апстриме коммиты удаляются. Когда все 4 правки попадут в апстрим, репозиторий будет заархивирован, а `replace` в `flint-proxy/mihomo` — убран.
 
 ## Экосистема Flint
 
-```mermaid
-flowchart LR
-  FD["<b>oviron/flint</b><br/>macOS · Windows"] --> MH
-  FA["<b>oviron/flint-android</b><br/>Android-клиент"] --> LM["<b>oviron/libmihomo-android</b><br/>Android JNI .aar"]
-  LM -. "стабильные: апстрим" .-> UP["MetaCubeX/mihomo"]
-  LM -. "сборки compat/full" .-> MH["<b>oviron/mihomo</b><br/>временные патчи"]
-  MH --> UT["<b>oviron/utls</b><br/>временные патчи"]
-  MH -. "ребейз на теги" .-> UP
-```
-
-| Репозиторий | Роль | Статус |
-| :--- | :--- | :--- |
-| **[oviron/flint](https://github.com/oviron/flint/blob/main/README.ru.md)** | Нативный десктопный клиент (macOS AppKit, Windows WPF) | Самостоятельный продукт |
-| **[oviron/flint-android](https://github.com/oviron/flint-android/blob/main/README.ru.md)** | Android-клиент (Flutter + Kotlin Material 3) | Самостоятельный продукт |
-| **[oviron/libmihomo-android](https://github.com/oviron/libmihomo-android/blob/main/README.ru.md)** | Отдельная Android JNI-библиотека `.aar` поверх mihomo | Самостоятельная библиотека |
-| **[oviron/mihomo](https://github.com/oviron/mihomo/blob/compat/README.ru.md)** | Слои патчей поверх `MetaCubeX/mihomo` (`utls` / `compat` / `full`) | Временный форк до апстрима |
-| **[oviron/utls](https://github.com/oviron/utls/blob/oviron/README.ru.md)** | Firefox 158, Chrome 155, фикс P-256 key share и zstd CVE | Временный форк до апстрима |
+Часть [Flint](https://github.com/flint-proxy): приложения для macOS, Windows, Linux, Android и роутеров на двух ядрах, mihomo и Concord. Все репозитории и их связи — на [странице организации](https://github.com/flint-proxy#how-the-repositories-fit-together).
 
 ## Лицензия
 
