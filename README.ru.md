@@ -37,24 +37,26 @@
 | **`HelloFirefox_158` + 240 Б GREASE ECH** | Точно повторяет ClientHello актуального Firefox stable (NSS 3.127) с `X25519MLKEM768` (`HelloFirefox_Auto` указывает сюда) | [refraction-networking/utls#427](https://github.com/refraction-networking/utls/pull/427) |
 | **`HelloChrome_155`** | Бэкпорт из `master` `refraction-networking/utls` (`6ebdceb`) — дефолтный отпечаток `Xray-core v26.11.9` (`HelloChrome_Auto` остаётся Chrome 133) | Есть в `master` `refraction-networking/utls`, но ещё не дошёл до `MetaCubeX/utls` |
 | **Сохранение приватного ключа каждого классического key share** | Убирает срыв рукопожатия, когда сервер выбирает P-256 вместо X25519 у отпечатков с несколькими ключами (`firefox120`, `firefox158`) | [refraction-networking/utls#433](https://github.com/refraction-networking/utls/pull/433) |
-| **`klauspost/compress v1.20.4`** | Закрывает панику/падение декодера zstd-сертификатов (`GHSA-fpmh-frq8-7rj8`), что важно для Firefox 158 | Апстрим пока на `v1.17.9` (обновление поднимает `go` до `1.25`) |
+| **`klauspost/compress v1.20.4`** | Закрывает панику/падение декодера zstd-сертификатов (`GHSA-fpmh-frq8-7rj8`), что важно для Firefox 158 | `MetaCubeX/utls` пока на `v1.17.9`, `refraction-networking/utls` на `v1.20.1`; исправление в `v1.20.2` (обновление поднимает `go` до `1.25`) |
+| **Исправления из открытых pull request** | Транскрипт сертификата TLS 1.3, отказ ECH, удаление ключей key share после рукопожатия, закрытие REALITY fallback и другие; список в [FORK.md](FORK.md) | Открыты в обоих апстримах |
+
+`HelloChrome_Auto` (Chrome 133) и `HelloFirefox_120` не отличаются от базы.
 
 ## Ветки и подключение
 
 | Ветка | База апстрима | Потребитель |
 | :--- | :--- | :--- |
-| **`oviron`** *(по умолчанию)* | `MetaCubeX/utls` (`v1.9.0-mod-meta`) | [flint-proxy/mihomo](https://github.com/flint-proxy/mihomo/blob/compat/README.ru.md) (`utls` / `compat` / `full`) |
-| **`oviron-refraction`** | `refraction-networking/utls` | Проекты на апстримном модуле `refraction-networking/utls` |
+| **`oviron`** *(по умолчанию)* | `MetaCubeX/utls` (`v1.9.0-mod-meta`) | [flint-proxy/mihomo](https://github.com/flint-proxy/mihomo/blob/compat/README.ru.md) (`compat`) |
 
 Подключение через `replace` в `go.mod`:
 
 ```go
-replace github.com/metacubex/utls => github.com/flint-proxy/utls v1.9.0-oviron.4
+replace github.com/metacubex/utls => github.com/flint-proxy/utls v1.9.0-oviron.6
 ```
 
 ## Политика возврата к апстриму
 
-Теги именуются как `v<base>-oviron.<n>` (например `v1.9.0-oviron.4`). При выходе нового тега в `MetaCubeX/utls` ветка `oviron` перебазируется на него, прогоняется `go test ./...`, а все уже принятые в апстриме коммиты удаляются. Когда все 4 правки попадут в апстрим, репозиторий будет заархивирован, а `replace` в `flint-proxy/mihomo` — убран.
+Теги именуются как `v<base>-oviron.<n>` (например `v1.9.0-oviron.6`). При выходе нового тега в `MetaCubeX/utls` ветка `oviron` перебазируется на него, прогоняется `go test ./...`, а все уже принятые в апстриме коммиты удаляются. Когда все правки попадут в апстрим, репозиторий будет заархивирован, а `replace` в `flint-proxy/mihomo` — убран.
 
 ## Экосистема Flint
 
